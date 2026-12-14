@@ -117,6 +117,7 @@
           "itemOffered": {
             "@type": "Service",
             "name": "BoostlyAds",
+            "url": "https://boostlyads.name.ng",
             "description": "Promotional platform for real audience growth across WhatsApp, Telegram, X, YouTube, TikTok, Facebook and more."
           }
         }
@@ -363,6 +364,10 @@
         <div class="flex flex-col gap-2.5">
           <h4 id="modal-action-header" class="font-space font-extrabold text-slate-900 text-base mb-1 text-center border-b-2 border-slate-100 pb-2">Ready to build this?</h4>
 
+          <button id="modal-web-btn" class="hidden w-full py-3 px-5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-space font-bold text-base flex items-center justify-center border-2 border-slate-900 btn-shadow">
+            <span class="flex items-center gap-2.5"><i data-lucide="globe" class="w-5 h-5"></i> Visit boostlyads.name.ng</span>
+          </button>
+
           <button id="modal-telegram-btn" class="w-full py-3 px-5 bg-[#0088cc] hover:bg-[#0077b3] text-white rounded-xl font-space font-bold text-base flex items-center justify-center border-2 border-slate-900 btn-shadow">
             <span class="flex items-center gap-2.5"><i data-lucide="send" class="w-5 h-5"></i> Contact on Telegram</span>
           </button>
@@ -464,9 +469,10 @@
         short: 'Real audience growth for your channels and pages.',
         platforms: ['WhatsApp', 'Telegram', 'Facebook', 'YouTube', 'X', 'TikTok'],
         perks: ['Real, active audience', 'Many platforms in one place', 'Start straight from our Telegram bot'],
-        details: 'Promote your WhatsApp groups & channels, Telegram channels, Facebook page, YouTube, X (Twitter), TikTok, and more. Get a highly active, real audience, and start straight from our Telegram bot.',
+        details: 'Promote your WhatsApp groups & channels, Telegram channels, Facebook page, YouTube, X (Twitter), TikTok, and more. Get a highly active, real audience, and start on our website or straight from our Telegram bot.',
         waText: '',
         tgOverride: 'https://t.me/boostlyadsbot',
+        webLink: 'https://boostlyads.name.ng',
         category: 'others',
         hideWhatsApp: true,
         hideDisclaimer: true
@@ -544,6 +550,11 @@
         card.setAttribute('role', 'listitem');
 
         let infoBlock;
+        const linkRow = product.webLink ? `
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <a href="${product.webLink}" target="_blank" rel="noopener noreferrer" class="min-w-0 py-2 px-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-space font-bold text-xs flex items-center justify-center gap-1.5 border-2 border-slate-900 btn-shadow"><i data-lucide="globe" class="w-4 h-4 shrink-0"></i><span class="truncate">boostlyads.name.ng</span></a>
+            <a href="${product.tgOverride}" target="_blank" rel="noopener noreferrer" class="min-w-0 py-2 px-2 bg-[#0088cc] hover:bg-[#0077b3] text-white rounded-xl font-space font-bold text-xs flex items-center justify-center gap-1.5 border-2 border-slate-900 btn-shadow"><i data-lucide="send" class="w-4 h-4 shrink-0"></i><span class="truncate">@boostlyadsbot</span></a>
+          </div>` : '';
         if (product.price) {
           infoBlock = `
             <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3 mt-3 mb-4">
@@ -576,7 +587,7 @@
             <h3 class="text-xl md:text-2xl font-space font-bold text-slate-900 leading-tight mb-1.5">${product.title}</h3>
             <p class="text-sm text-slate-600 font-medium leading-snug">${product.short}</p>
 
-            ${infoBlock}
+            ${infoBlock}${linkRow}
 
             <button
               onclick="openModal(${product.id})"
@@ -686,6 +697,14 @@
       } else {
         waBtn.classList.remove('hidden');
         waBtn.onclick = () => openContact('whatsapp', product.waText);
+      }
+
+      const webBtn = document.getElementById('modal-web-btn');
+      if (product.webLink) {
+        webBtn.classList.remove('hidden');
+        webBtn.onclick = () => window.open(product.webLink, '_blank', 'noopener');
+      } else {
+        webBtn.classList.add('hidden');
       }
 
       const tgBtn = document.getElementById('modal-telegram-btn');
