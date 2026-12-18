@@ -188,7 +188,7 @@
 <body class="min-h-screen w-full bg-polka font-inter flex flex-col relative selection:bg-blue-300 selection:text-blue-900 overflow-x-hidden">
 
   <noscript>
-    <p class="p-6 text-center font-bold">Please enable JavaScript to view our services. Or chat with us on WhatsApp: <a class="text-blue-600 underline" href="https://wa.me/2348141515928">+2348141515928</a></p>
+    <p class="p-6 text-center font-bold">Please enable JavaScript to view our services. Or chat with us on WhatsApp: <a class="text-blue-600 underline" href="https://wa.me/2348141515928?text=Hi%20Tenoco%2C%20I%20am%20contacting%20you%20from%20the%20Tenoco%20Services%20website.">+2348141515928</a></p>
   </noscript>
 
   <!-- Header -->
@@ -778,6 +778,7 @@
 
     // Contact link opening utility
     function openContact(platform, text) {
+      text = String(text || '') + ' (Sent from the Tenoco Services website)';
       if (platform === 'whatsapp') {
         const encodedText = encodeURIComponent(text || '');
         window.open(`https://wa.me/${WA_NUMBER}?text=${encodedText}`, '_blank', 'noopener');
