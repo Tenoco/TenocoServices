@@ -834,10 +834,10 @@
       Array.prototype.some.call(box.children,function(c){var t=Array.prototype.find.call(c.querySelectorAll('*'),function(n){return n.textContent.trim()===p.title});if(t){card=c;title=t}return !!t});
       if(!card)return;
       card.dataset.work=slug(p.title);
-      var part=title;while(part.parentElement!==card)part=part.parentElement;
+      
       var btn=el('button','wsh','Share');btn.type='button';btn.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>');btn.setAttribute('aria-label','Share '+p.title);
       btn.onclick=function(e){e.preventDefault();e.stopPropagation();open(p)};
-      if(part===title){btn.classList.add('pad');card.appendChild(btn)}else part.appendChild(btn);
+      card.appendChild(btn);
     });
   }
   function go(){
